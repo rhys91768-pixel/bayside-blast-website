@@ -323,3 +323,18 @@ img,iframe{max-width:100%}
 .fgap{margin-top:22px}
 @media (max-width:1080px){.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}.fabout{grid-column:1/-1}}
 @media (max-width:640px){.fcols{grid-template-columns:1fr}}
+/* service detail pages */
+.crumbs{font-size:14px;color:var(--mist)}.crumbs a{color:var(--mist);text-decoration:none}.crumbs a:hover{color:#fff}.crumbs span{color:#fff}
+.svc-title{display:flex;align-items:center;gap:16px;margin-top:16px}
+.svc-title .pcard-ico{margin:0;width:56px;height:56px;flex:none}.svc-title .pcard-ico .ico{width:30px;height:30px}
+.svc-title h1{margin-top:0}
+.svc-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:48px;align-items:start}
+.h2.mt{margin-top:44px}
+.ticks.two{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+.note{margin-top:28px;background:var(--alt);border-left:4px solid var(--sky);border-radius:8px;padding:16px 20px;color:var(--ink)}
+.svc-side .sticky{position:sticky;top:100px}
+.small-c{font-size:14px;text-align:center;margin-top:12px}
+.svc-hero .lead{max-width:680px}
+.link-card .text-link{margin-top:12px;font-size:14px}
+@media (max-width:1080px){.svc-grid{grid-template-columns:1fr}.svc-side .sticky{position:static}}
+@media (max-width:640px){.ticks.two{grid-template-columns:1fr}.svc-title .pcard-ico{width:46px;height:46px}}
