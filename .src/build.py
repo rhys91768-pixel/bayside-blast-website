@@ -7,7 +7,8 @@ PHONE = "0407 338 557"
 TEL = "tel:0407338557"
 FORM_EMBED = "https://docs.google.com/forms/d/e/1FAIpQLSe1QTyh2uHFmTsjDz6iFBHNC2kBJJ3FKbquhZ3fxXCN0O8nNQ/viewform?embedded=true"
 MAP_EMBED = "https://www.google.com/maps?q=Redland%20Bay%20QLD&output=embed"
-SUBURBS = ["Redland Bay", "Victoria Point", "Thornlands", "Cleveland", "Mount Cotton", "Capalaba"]
+SUBURBS = ["Alexandra Hills", "Birkdale", "Capalaba", "Cleveland", "Mount Cotton", "Ormiston", "Redland Bay", "Sheldon", "Thorneside", "Thornlands", "Victoria Point", "Wellington Point"]
+SUBURB_TEXT = ", ".join(SUBURBS[:-1]) + " and " + SUBURBS[-1]
 
 CLEAN = [
     ("Driveways and concrete", "Oil, tyre marks and built-up grime lifted from driveways, paths and slabs."),
@@ -55,7 +56,7 @@ FAQS = [
     ("Is there a call-out fee?", "Yes, and it is already included in your quoted price. Quotes themselves are free."),
     ("Do I need to be home?", "Not for most outdoor jobs. We will confirm when we quote."),
     ("Can you clean and repair in one visit?", "Yes. Book both together and we handle them on the same day."),
-    ("What areas do you cover?", "Redland Bay, Victoria Point, Thornlands, Cleveland, Mount Cotton, Capalaba and nearby suburbs."),
+    ("What areas do you cover?", "All of mainland Redlands: " + SUBURB_TEXT + "."),
     ("Is there anything you do not do?", "We do not offer roof cleaning, paver re-sanding, concrete or paver sealing, or interior window cleaning."),
 ]
 STEPS = [("01", "Tell us the job", "Use the quote form, call, or text a few photos."),
@@ -201,7 +202,7 @@ def build():
 </div></section>
 
 <section class="band band-alt"><div class="wrap two-col wide-gap">
-<div><h2 class="h2">Where we work</h2><p class="muted">Based in Redland Bay, covering the Redlands and nearby suburbs.</p>
+<div><h2 class="h2">Where we work</h2><p class="muted">Based in Redland Bay, covering every mainland suburb in the Redlands.</p>
 <div class="chips">{chips}</div>
 <iframe class="map" title="Map of Redland Bay" src="{MAP_EMBED}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
 <div><h2 class="h2">Quick answers</h2><div class="faq">{faq4}</div><a class="text-link" href="faq.html">All FAQs &rarr;</a></div>
@@ -256,7 +257,7 @@ def build():
 <div class="panel"><h2 class="panel-h navy-line">You deal with the owner</h2><p>The person who quotes your job is the person who does it. We show up, do it right, and leave it tidy.</p></div>
 <div class="panel"><h2 class="panel-h sky-line">No price creep</h2><p>Every job gets one fixed price in writing before we start, so there are no surprises on the bill.</p></div>
 <div class="panel"><h2 class="panel-h navy-line">Two trades, one visit</h2><p>Because we do both pressure cleaning and handyman work, you can get the outside cleaned and the fix-it list sorted in the same booking.</p></div>
-<div class="panel"><h2 class="panel-h sky-line">Local to the Redlands</h2><p>Based in Redland Bay and working across {", ".join(SUBURBS[1:-1])} and {SUBURBS[-1]}.</p></div>
+<div class="panel"><h2 class="panel-h sky-line">Local to the Redlands</h2><p>Based in Redland Bay and working across all of mainland Redlands: {SUBURB_TEXT}.</p></div>
 </div></section>'''
     page("about", "about", "About | Bayside Blast", "Bayside Blast is a locally owned pressure cleaning and handyman business in Redland Bay. You deal with the owner.", body)
 
@@ -277,7 +278,7 @@ def build():
 <div class="form-wrap"><iframe class="quote-form" title="Bayside Blast quote request form" src="{FORM_EMBED}" loading="lazy">Loading the quote form&hellip;</iframe></div>
 <aside class="contact-side">
 <div class="panel"><h2 class="panel-h navy-line">Call or text</h2><p class="big"><a href="{TEL}">{PHONE}</a></p><p>Text a few photos of the job and we can often quote straight away.</p></div>
-<div class="panel"><h2 class="panel-h sky-line">Where we work</h2><p>{", ".join(SUBURBS)} and nearby suburbs.</p></div>
+<div class="panel"><h2 class="panel-h sky-line">Where we work</h2><p>All of mainland Redlands: {SUBURB_TEXT}.</p></div>
 </aside>
 </div></section>'''
     page("contact", "contact", "Contact | Get a Free Quote | Bayside Blast", "Request a free, fixed-price quote from Bayside Blast. Call or text 0407 338 557 or use the quote form.", body)
