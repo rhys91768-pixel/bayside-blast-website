@@ -33,6 +33,8 @@ HANDY = [
     ("Windows, screens and blinds", "Fitting and repairs."),
     ("Lawns and hedging", "Mowing, hedging and tidy-ups."),
     ("Rental, sale and moving packages", "End-of-lease repairs and pre-sale touch-ups."),
+    ("Painting", "Touch-ups, feature walls, doors, trims and small painting jobs."),
+    ("Pet doors", "Pet doors fitted to doors, screens and security doors."),
 ]
 INDS = [
     ("homeowners", "Homeowners", "One local for the cleaning and the fix-it list.",
@@ -87,6 +89,8 @@ PHOTOS = {
     "floors": "1615974679600-665fb9468c4f",
     "assembly": "1765518440022-10242cc86895",
     "fences": "1773430272653-375174373c4f",
+    "painting": "1562259949-e8e7689d7828",
+    "petdoor": "1760517474191-0ee774fb4a08",
 }
 
 
@@ -140,6 +144,8 @@ ICONS = {
     "bath": '<path d="M3 12h18v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M6 12V5a2 2 0 0 1 4 0M7 20l-1 2M17 20l1 2"/>',
     "kitchen": '<rect x="3" y="10" width="18" height="11" rx="1"/><path d="M3 15h18M12 10v11M7 3h10v4H7z"/>',
     "washer": '<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M8 6h1M11 6h1"/>',
+    "brush": '<path d="M14 4l6 6-8 8-6-6z"/><path d="M6 12l-2.5 2.5a2.1 2.1 0 0 0 3 3L9 15"/><path d="M17 7l2-2"/>',
+    "petdoor": '<rect x="5" y="3" width="14" height="18" rx="1"/><rect x="8" y="12" width="8" height="7" rx="2"/><circle cx="15" cy="8" r="1"/>',
     "phone": '<path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2"/>',
 }
 
@@ -153,7 +159,7 @@ def slugify(t):
 
 
 CLEAN_ICONS = ["drive", "pavers", "drop", "house", "gutter", "window", "tag", "building"]
-HANDY_ICONS = ["key", "roller", "ruler", "wrench", "cabinet", "deck", "fence", "gutter", "window", "leaf", "box"]
+HANDY_ICONS = ["key", "roller", "ruler", "wrench", "cabinet", "deck", "fence", "gutter", "window", "leaf", "box", "brush", "petdoor"]
 RENO_ICONS = {"bathrooms": "bath", "kitchens": "kitchen", "laundries": "washer", "decks": "deck"}
 
 
@@ -328,7 +334,7 @@ def build():
 <div class="sec-head"><div><p class="lbl">Services</p><h2 class="h2">One call. Two trades. Done right.</h2></div><a class="text-link" href="services.html">See every service &rarr;</a></div>
 <div class="split">
 <a class="split-card reveal" href="pressure-cleaning.html">{img("clean", "Pressure cleaning wand spraying water", 1000, 700)}<div class="split-body"><p class="lbl lbl-sky">Pressure Cleaning</p><h3>Bring your outdoor surfaces back to life</h3><p>Driveways, pavers, house soft washing, black stain and mould, gutters, pergolas and windows.</p><span class="more">See Pressure Cleaning &rarr;</span></div></a>
-<a class="split-card reveal" href="handyman.html">{img("handy", "Cordless drill in hand", 1000, 700)}<div class="split-body"><p class="lbl lbl-sky">Handyman</p><h3>The jobs on your list, sorted</h3><p>Doors and locks, walls, decks, fences, assembly, cupboards, lawns and rental packages.</p><span class="more">See Handyman &rarr;</span></div></a>
+<a class="split-card reveal" href="handyman.html">{img("handy", "Cordless drill in hand", 1000, 700)}<div class="split-body"><p class="lbl lbl-sky">Handyman</p><h3>The jobs on your list, sorted</h3><p>Doors and locks, walls, painting, decks, fences, pet doors, assembly, lawns and rental packages.</p><span class="more">See Handyman &rarr;</span></div></a>
 </div>
 <div class="ngrid">{need_tiles}</div>
 </div></section>
@@ -364,7 +370,7 @@ def build():
     body = hero_small("Services", "One call. Two trades.", "Bayside Blast handles pressure cleaning and handyman work across the Redlands, and you can book both in the same visit.") + f'''
 <section class="band"><div class="wrap two-col">
 <a class="panel link-panel" href="pressure-cleaning.html"><h2 class="panel-h navy-line">Pressure cleaning</h2><p>Driveways, pavers, house soft washing, black stain and mould, gutters and pergolas, exterior windows, pre-sale packages and commercial work.</p><span class="text-link">See pressure cleaning &rarr;</span></a>
-<a class="panel link-panel" href="handyman.html"><h2 class="panel-h sky-line">Handyman</h2><p>Doors and locks, walls and plaster, decks, fences and gates, assembly and mounting, kitchens and bathrooms, lawns and hedging, and rental or moving packages.</p><span class="text-link">See handyman work &rarr;</span></a>
+<a class="panel link-panel" href="handyman.html"><h2 class="panel-h sky-line">Handyman</h2><p>Doors and locks, walls and plaster, decks, fences and gates, assembly and mounting, kitchens and bathrooms, painting, pet doors, lawns and hedging, and rental or moving packages.</p><span class="text-link">See handyman work &rarr;</span></a>
 </div></section>
 <section class="band band-alt"><div class="wrap narrow"><h2 class="h2">How pricing works</h2><p class="lead-dark">No hourly rates. Every job gets one fixed price in writing before we start. Quotes are free and the call-out is included in the price.</p></div></section>'''
     page("services", "services", "Services | Bayside Blast", "Pressure cleaning and handyman services across the Redlands, booked together in one visit. Free fixed-price quotes.", body)

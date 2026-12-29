@@ -119,6 +119,18 @@ DETAIL = {
         about="Moving out, selling or getting a rental ready for new tenants usually comes with a long list. Send us the list, or the entry or exit report, and we will quote it all as one fixed price so it is done in one go.",
         incl=["End-of-lease patching and repairs", "Doors, locks and screens", "Picture hook holes filled", "Pressure cleaning of driveways and paths", "Lawns and garden tidy-ups", "Flat-pack assembly and mounting"],
         note="Property managers and agents can send the report straight through and we will quote from it."),
+    "Painting": dict(
+        photo="painting",
+        lead="Touch-ups, feature walls, doors, trims and small painting jobs, done neatly.",
+        about="A fresh coat of paint is one of the quickest ways to lift a room or get a property ready for sale or new tenants. We prepare the surface properly, protect your floors and furniture, and leave clean, sharp edges. It pairs well with our wall and plaster repairs, so patching and painting can be done in the same booking.",
+        incl=["Touch-ups after patching and repairs", "Feature walls and single rooms", "Doors, door frames and architraves", "Skirting boards and trims", "Fences, gates and outdoor timber", "Preparation, sanding and masking"],
+        note="Tell us the rooms or areas, and whether you have the paint colour, when you ask for a quote. Photos help us quote accurately."),
+    "Pet doors": dict(
+        photo="petdoor",
+        lead="Pet doors fitted so your dog or cat can come and go without you getting up.",
+        about="A well-fitted pet door gives your pet freedom and saves you opening the door all day. We cut and fit the pet door neatly at the right height for your pet, seal around it and make sure the door still opens, closes and locks properly.",
+        incl=["Pet doors in timber and hollow-core doors", "Pet doors in fly screen doors", "Pet doors in security screen doors", "Correct height for your pet", "Neat cut-out and sealed edges", "Removal of old or broken pet doors"],
+        note="Fitting a pet door into glass needs a glazier. Let us know the door type and your pet's size when you ask for a quote."),
 }
 
 FAQ_COMMON = [
@@ -244,4 +256,17 @@ SVC_FAQS = {
         ("Can you do everything in one visit?", "In most cases, yes. Repairs, pressure cleaning and garden tidy-ups can all be booked together."),
         ("Do I need to be there?", "Not always. We can arrange access with you or your property manager."),
     ],
+    "Painting": [
+        ("Do you supply the paint?", "We can supply it, or use paint you already have. Let us know when you ask for a quote and we will confirm it in writing."),
+        ("Can you patch the walls before painting?", "Yes. Wall and plaster repairs are part of our handyman work, so we can patch and paint in the same booking."),
+        ("Do I need to move furniture out?", "Moving small items helps. We cover floors and larger furniture and work around them."),
+        ("How do I get a painting quote?", "Tell us the rooms or areas, roughly how big they are, and send a few photos. We will give you one fixed price in writing."),
+    ],
+    "Pet doors": [
+        ("Do I need to buy the pet door first?", "You can supply one, or we can include it in the quote. If you are buying it yourself, choose the size to suit your pet's shoulder height and width."),
+        ("Can you fit a pet door into a security screen door?", "Yes. We can fit pet doors into many fly screen and security screen doors. Send us a photo of the door so we can confirm."),
+        ("Can you put a pet door in glass?", "Cutting glass needs a glazier. We will tell you if your door needs one."),
+        ("Will my door still lock?", "Yes. We fit the pet door so your door still opens, closes and locks as normal. Many pet doors also have their own locking flap."),
+    ],
 }
+
