@@ -209,6 +209,10 @@ def footer():
 </footer>'''
 
 
+import hashlib
+CSS_V = hashlib.md5(open(os.path.join(OUT, "styles.css"), "rb").read()).hexdigest()[:8]
+
+
 def page(slug, active, title, desc, body, extra_head=""):
     doc = f'''<!doctype html>
 <html lang="en-AU">
@@ -221,7 +225,7 @@ def page(slug, active, title, desc, body, extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Kanit:ital,wght@0,600;0,700;1,800&amp;display=swap">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v={CSS_V}">
 {extra_head}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
