@@ -192,6 +192,9 @@ def nav(active):
 
 def footer():
     inds = "".join(f'<li><a href="{s}.html">{n}</a></li>' for s, n, *_ in INDS)
+    renos = "".join(f'<li><a href="renovations.html#{s}">{n}</a></li>' for s, n, *_ in RENOS)
+    cleans = "".join(f'<li><a href="pressure-cleaning.html#{slugify(n)}">{e(n)}</a></li>' for n, _ in CLEAN)
+    handys = "".join(f'<li><a href="handyman.html#{slugify(n)}">{e(n)}</a></li>' for n, _ in HANDY)
     return f'''<section class="cta-band">
 <div class="wrap cta-inner">
 <h2>Got a list of jobs? Send it through.</h2>
@@ -199,13 +202,15 @@ def footer():
 </div>
 </section>
 <footer class="site-footer">
-<div class="wrap cols">
-<div><p class="foot-brand">BAYSIDE <b>BLAST</b></p><p>Handyman and Pressure Cleaning</p><p>Redland Bay, QLD</p><p><a href="{TEL}">{PHONE}</a></p></div>
-<div><p class="foot-h">Services</p><ul><li><a href="pressure-cleaning.html">Pressure cleaning</a></li><li><a href="handyman.html">Handyman</a></li><li><a href="renovations.html">Small renovations</a></li><li><a href="services.html">All services</a></li></ul></div>
-<div><p class="foot-h">Industries</p><ul>{inds}</ul></div>
-<div><p class="foot-h">Company</p><ul><li><a href="about.html">About</a></li><li><a href="faq.html">FAQ</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+<div class="wrap fcols">
+<div class="fabout"><p class="foot-brand">BAYSIDE <b>BLAST</b></p><p>Bayside Blast is a local pressure cleaning, handyman and small renovation business based in Redland Bay. We look after homes, rentals, businesses and body corporates across mainland Redlands, with one fixed price in writing on every job.</p><p class="fphone"><a href="{TEL}">{PHONE}</a></p></div>
+<div><p class="foot-h">Quick Links</p><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="services.html">All Services</a></li><li><a href="faq.html">FAQ</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact Us</a></li><li><a href="contact.html">Get a Free Quote</a></li></ul></div>
+<div><p class="foot-h">Industries</p><ul><li><a href="industries.html">All Industries</a></li>{inds}</ul>
+<p class="foot-h fgap">Renovation Services</p><ul>{renos}</ul></div>
+<div><p class="foot-h">Pressure Cleaning</p><ul><li><a href="pressure-cleaning.html">All Pressure Cleaning</a></li>{cleans}</ul></div>
+<div><p class="foot-h">Handyman Services</p><ul><li><a href="handyman.html">All Handyman</a></li>{handys}</ul></div>
 </div>
-<div class="wrap fine">&copy; Bayside Blast. Fixed written quotes, no hourly rates.</div>
+<div class="wrap fine">&copy; Bayside Blast, Redland Bay QLD. Fixed written quotes, no hourly rates.</div>
 </footer>'''
 
 
