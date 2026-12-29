@@ -126,3 +126,122 @@ FAQ_COMMON = [
     ("Do you charge by the hour?", "No. Every job is one fixed price, and the call-out is already included."),
     ("Can I add other jobs to the same visit?", "Yes. We do pressure cleaning and handyman work, so you can book both together and get it all done in one visit."),
 ]
+
+# Service-specific FAQs. Answers stay general where timing or results depend on the job.
+SVC_FAQS = {
+    "Driveways and concrete": [
+        ("Can you remove oil stains from my driveway?", "We treat oil and tyre marks as part of the clean. Fresh stains usually lift well. Old stains that have soaked into the concrete can often be lightened but not always removed completely, and we will tell you what to expect when we quote."),
+        ("Will pressure cleaning damage my concrete?", "No. We match the pressure and nozzle to the surface, and take extra care with older or exposed aggregate concrete."),
+        ("Do I need to move my car?", "Yes, please move cars, bins and pot plants off the area before we arrive, so we can clean the whole surface evenly."),
+        ("Do you seal the driveway afterwards?", "No. We do not offer concrete sealing."),
+        ("How long does the clean last?", "That depends on shade, trees and traffic. Most driveways stay noticeably cleaner for a long time, but shaded areas can grow mould again sooner."),
+    ],
+    "Pavers and outdoor areas": [
+        ("Will cleaning wash the sand out of my paver joints?", "Some loose sand can come out of joints during a clean. We take care to keep it to a minimum and will point out if your joints are already low."),
+        ("Do you re-sand or seal pavers?", "No. We do not offer paver re-sanding or sealing."),
+        ("Can you clean around my pool?", "Yes. We clean pool surrounds and coping, and take care to keep dirty water and debris out of the pool."),
+        ("Do I need to move outdoor furniture?", "If you can move furniture and pot plants off the area beforehand, it helps. Let us know if there is anything heavy and we will work around it."),
+    ],
+    "Black stain and mould removal": [
+        ("What are the black spots on my concrete?", "Usually mould, mildew or lichen. They are very common in the Redlands because of the humidity and shade."),
+        ("Why does pressure alone not remove them?", "The growth roots into the surface, so pressure on its own often leaves a shadow behind. Treating the area first gives a much better, more even result."),
+        ("Will the black spots come back?", "Over time, yes, especially in damp and shaded areas. Treating it properly slows the regrowth down."),
+        ("Is the treatment safe for my garden and pets?", "We take care around gardens and rinse areas down after treatment. Keep pets inside while we work and until the area is dry."),
+    ],
+    "House soft washing": [
+        ("What is the difference between soft washing and pressure cleaning?", "Soft washing uses low pressure and a cleaning solution to lift dirt and mould. It is the safe way to clean painted, rendered and clad walls without damaging them."),
+        ("Is soft washing safe for render and paint?", "Yes. That is exactly why we use low pressure on walls and eaves. Paint that is already flaking or failing may lift, and we will point that out before we start."),
+        ("Do I need to be home?", "Not usually. We need access to the outside of the house and a working outdoor tap. Please close all windows and doors on the day."),
+        ("Do you clean the roof as well?", "No. We do not clean roofs. Soft washing covers the walls, eaves and outside surfaces of the house."),
+    ],
+    "Gutters and pergolas": [
+        ("What causes the black streaks on my gutters?", "Usually a mix of dirt, pollution and mould that builds up on the outside face of the gutter. It needs cleaning off, as it will not wash away with rain."),
+        ("Do you clean out the inside of the gutters?", "Tell us what you need when you ask for a quote. Our focus is the outside faces, fascias and pergolas, and we will confirm the scope in writing."),
+        ("Can you clean timber pergolas?", "Yes. We use a lower pressure on timber so we clean it without furring or damaging the wood."),
+        ("Can you fix a loose gutter while you are there?", "Yes. Small gutter and downpipe repairs are part of our handyman work, so we can clean and repair in the same visit."),
+    ],
+    "Exterior windows": [
+        ("Do you clean the inside of the windows?", "No. We clean the outside of windows only. We do not offer interior window cleaning."),
+        ("Do you clean the window tracks?", "Yes. Clearing the tracks and wiping the frames and sills is part of the job."),
+        ("Can you clean windows on a two-storey home?", "Ask us when you request a quote. Access depends on the house, and we will tell you what we can safely reach."),
+        ("Can you fix my fly screens at the same time?", "Yes. Fly screen repairs are part of our handyman work, so both can be done in one visit."),
+    ],
+    "Pre-sale property package": [
+        ("How far ahead of photos should I book?", "As early as you can. Tell us your photo or open home date when you ask for a quote and we will plan the work around it."),
+        ("Can my agent organise it for me?", "Yes. Agents can request the quote and we will send the fixed price in writing for you to approve."),
+        ("What if the property also needs small repairs?", "Add them to the same booking. Patching, doors, screens and touch-ups can all be done in the one visit."),
+        ("Do I need to be home?", "Not for most outdoor work. We just need access and a working outdoor tap."),
+    ],
+    "Commercial and body corporate": [
+        ("Can you work outside our trading hours?", "Yes, we can schedule work around your business or residents. Tell us what suits when you ask for a quote."),
+        ("Can you do regular cleans?", "Yes. We can quote a one-off clean or regular visits, each as a fixed price."),
+        ("Do you provide written quotes for committee approval?", "Yes. Every job is quoted as one fixed price in writing, which makes approvals simple for managers and committees."),
+        ("Can you also handle small repairs in common areas?", "Yes. Our handyman work covers doors, locks, fences, gates and small repairs, so cleaning and upkeep can be done together."),
+    ],
+    "Doors and locks": [
+        ("Why does my door stick?", "Usually because the house has moved, the hinges have loosened or the door has swelled with humidity. We find the cause and adjust or plane the door so it closes properly."),
+        ("Can you fit a lock I have already bought?", "Yes. We can fit handles and locks you supply, or we can include them in the quote."),
+        ("Can you rekey my locks?", "Rekeying is locksmith work. We will tell you if your job needs a locksmith."),
+        ("Do you repair sliding doors?", "Yes. We replace rollers, clean and adjust tracks, and fix catches so sliding doors run smoothly."),
+    ],
+    "Walls and plaster": [
+        ("Can you fix a hole from a door handle?", "Yes. It is one of the most common jobs we do. We patch it, sand it smooth and leave it ready for paint."),
+        ("Do you paint the patch afterwards?", "Let us know when you ask for a quote. We will confirm in writing exactly what is included."),
+        ("Can you match an existing wall texture?", "We do our best to blend repairs into the surrounding wall. Heavily textured finishes can be harder to match, and we will tell you before we start."),
+        ("How do I get a quote for wall repairs?", "Send us a photo of each area with something in the shot for scale, like a power point. That is usually enough to quote."),
+    ],
+    "Floors, skirting and architraves": [
+        ("Can you match my existing skirting boards?", "We source the closest profile available. Some older profiles are no longer made, and we will talk through the options when we quote."),
+        ("Can you fix gaps between the skirting and the floor?", "Yes. We re-fix loose skirting and fill and finish gaps so the edge looks neat."),
+        ("Do you replace whole floors?", "No. We do repairs and trims rather than full floor replacements."),
+        ("Can you quote from photos?", "Usually, yes. Send photos and rough lengths of the damaged sections."),
+    ],
+    "Assembly and mounting": [
+        ("Can you mount a TV on any wall?", "Most walls, yes. We find the right fixings for plasterboard, timber or brick, and tell you if a wall is not suitable for the weight."),
+        ("Can you hide the TV cables in the wall?", "Running new power or cabling in the wall needs a licensed electrician. We mount the bracket and TV and can tidy cables on the outside of the wall."),
+        ("Do I need to supply the brackets and fixings?", "You can, or we can include them in the quote. Let us know when you ask for a price."),
+        ("Can you take away the packaging?", "Let us know and we will include it in the quote."),
+    ],
+    "Cupboards, kitchens and bathrooms": [
+        ("Can you fix a cupboard door that will not close?", "Yes. Most of the time it is a loose or worn hinge that needs adjusting or replacing."),
+        ("Can you replace my drawer runners?", "Yes. We measure the existing runners and fit replacements so drawers slide properly again."),
+        ("Do you do plumbing?", "No. Plumbing needs a licensed plumber. We look after the hardware, fittings and carpentry."),
+        ("Is this the same as a renovation?", "This page is for repairs and fittings. For bigger upgrades, see our small renovations page."),
+    ],
+    "Decks and balustrades": [
+        ("Can you match my existing deck boards?", "We source the closest match we can. New boards can look different at first until they weather in."),
+        ("My balustrade is wobbly. Is that a safety issue?", "It can be. A loose balustrade should be checked and secured as soon as possible. Send us a photo and we will advise."),
+        ("Can you clean the deck as well?", "Yes. We can pressure clean the deck after the repairs, in the same visit."),
+        ("What if the problem is structural?", "If posts, bearers or joists are damaged, we will tell you if a builder or engineer needs to look at it."),
+    ],
+    "Fences and gates": [
+        ("Can you replace a few palings instead of the whole fence?", "Yes. We replace damaged palings and rails so you do not need a whole new fence."),
+        ("Why does my gate drag on the ground?", "Usually the hinges have loosened or the post has moved. We rehang and adjust the gate so it swings and latches properly."),
+        ("Do you do pool fence gates?", "We can adjust and replace gate hardware. You may still need a pool safety inspection, depending on your situation."),
+        ("Who pays when the fence is shared with a neighbour?", "That is between you and your neighbour. We are happy to quote so you both have a fixed price to discuss."),
+    ],
+    "Gutters and roofline": [
+        ("Can you fix a leaking gutter joint?", "Small leaking joints can usually be repaired. If the gutter is rusted through, it may need replacing, and we will tell you."),
+        ("Do you replace whole gutters?", "No. We do small repairs. Full gutter replacement or roof work needs a roofer."),
+        ("My downpipe has come loose. Can you fix it?", "Yes. We reconnect and secure downpipes so water drains where it should."),
+        ("Can you clean the gutters at the same time?", "We can clean the outside faces of gutters as part of our pressure cleaning, in the same visit."),
+    ],
+    "Windows, screens and blinds": [
+        ("Can you re-mesh my existing fly screens?", "Yes, if the frame is in good condition. Otherwise we can arrange a new screen."),
+        ("Can you fit blinds I have bought?", "Yes. We fit blinds you supply, or we can include them in the quote."),
+        ("My window winder is broken. Can you fix it?", "Yes. Send us a photo of the winder or catch so we can bring the right part."),
+        ("Do you clean windows too?", "Yes, the outside of windows, as part of our pressure cleaning services."),
+    ],
+    "Lawns and hedging": [
+        ("Do you take away the green waste?", "Let us know when you ask for a quote. We will confirm in writing whether green waste removal is included."),
+        ("Can you do regular mowing?", "Ask us. We can quote one-off tidy-ups or regular visits."),
+        ("Can you tidy up a really overgrown yard?", "Yes. Send us photos and we will quote it as one fixed price."),
+        ("Can you pressure clean at the same time?", "Yes. Book both together and the whole outside of the property gets done in one visit."),
+    ],
+    "Rental, sale and moving packages": [
+        ("Can you quote from my entry or exit report?", "Yes. Send the report or a list of the items, with photos if you have them, and we will quote it all as one fixed price."),
+        ("Do you work with property managers?", "Yes. Property managers can request quotes and approve work directly."),
+        ("Can you do everything in one visit?", "In most cases, yes. Repairs, pressure cleaning and garden tidy-ups can all be booked together."),
+        ("Do I need to be there?", "Not always. We can arrange access with you or your property manager."),
+    ],
+}

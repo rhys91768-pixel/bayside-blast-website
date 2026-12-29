@@ -402,7 +402,7 @@ def build():
         page(s, "industries", f"{n} | Bayside Blast", f"{intro[:150]}", body)
 
     # ---------- Individual service pages ----------
-    from service_pages import DETAIL, FAQ_COMMON
+    from service_pages import DETAIL, FAQ_COMMON, SVC_FAQS
     for cat, items, icons, cat_page, cat_name, tagcls in (
             ("clean", CLEAN, CLEAN_ICONS, "pressure-cleaning.html", "Pressure Cleaning", "navy-line"),
             ("handy", HANDY, HANDY_ICONS, "handyman.html", "Handyman", "sky-line")):
@@ -413,7 +413,9 @@ def build():
             others = [j for j in range(len(items)) if j != i]
             rel_idx = (others[i % len(others):] + others[:i % len(others)])[:4]
             related = "".join(f'<a class="ntile" href="{slugify(items[j][0])}.html">{icon(icons[j])}<h3>{e(items[j][0])}</h3><p>{e(items[j][1])}</p></a>' for j in rel_idx)
-            faqs = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in FAQ_COMMON)
+            qa = SVC_FAQS[n] + [FAQ_COMMON[0]]
+            faqs = "".join(f"<details{' open' if k == 0 else ''}><summary>{e(q)}</summary><p>{e(a)}</p></details>" for k, (q, a) in enumerate(qa))
+            faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}
             ld = {"@context": "https://schema.org", "@type": "Service", "name": n, "serviceType": cat_name,
                   "description": d["lead"], "areaServed": SUBURBS,
                   "provider": {"@type": "HomeAndConstructionBusiness", "name": "Bayside Blast", "telephone": "+61407338557"}}
@@ -429,7 +431,7 @@ def build():
 <h2 class="h2">About this service</h2><p class="lead-dark">{e(d["about"])}</p>
 <h2 class="h2 mt">What&rsquo;s included</h2><ul class="ticks dark two">{incl}</ul>
 <div class="note"><strong>Good to know:</strong> {e(d["note"])}</div>
-<h2 class="h2 mt">Common questions</h2><div class="faq">{faqs}</div>
+<h2 class="h2 mt">{e(n)}: common questions</h2><div class="faq">{faqs}</div>
 </div>
 <aside class="svc-side">
 <div class="panel sticky"><h2 class="panel-h {tagcls}">Free fixed-price quote</h2><ul class="ticks dark"><li>One price in writing before we start</li><li>No hourly rates</li><li>Call-out included in the price</li></ul><a class="btn btn-navy btn-block" href="contact.html">Request my quote</a><p class="small-c">Or call or text <a href="{TEL}">{PHONE}</a>. Photos help.</p></div>
@@ -441,7 +443,7 @@ def build():
 </div></section>'''
             page(sl, "services", f"{n} Redland Bay | {cat_name} | Bayside Blast",
                  f"{d['lead']} Free fixed-price quotes across mainland Redlands. Call {PHONE}.", body,
-                 f'<script type="application/ld+json">{json.dumps(ld)}</script>\n')
+                 f'<script type="application/ld+json">{json.dumps(ld)}</script>\n<script type="application/ld+json">{json.dumps(faq_ld)}</script>\n')
 
     # ---------- Renovations ----------
     blocks = ""
