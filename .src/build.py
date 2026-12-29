@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Builds the Bayside Blast static website into ./public."""
-import html, json, os
+import html, json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PHONE = "0407 338 557"
@@ -81,6 +82,11 @@ PHOTOS = {
     "real-estate-agents": "1580587771525-78b9dba3b914",
     "commercial": "1775637659246-a508a5baa4eb",
     "body-corporate": "1781621194426-36841312de4a",
+    "pavers": "1776186243408-3c0489503faa",
+    "walls": "1768839725085-829e6ac7ac26",
+    "floors": "1615974679600-665fb9468c4f",
+    "assembly": "1765518440022-10242cc86895",
+    "fences": "1773430272653-375174373c4f",
 }
 
 
@@ -162,8 +168,8 @@ def nav(active):
     def tile(href, ic, label):
         return f'<a class="mtile" href="{href}">{icon(ic)}<span>{e(label)}</span></a>'
 
-    clean_tiles = "".join(tile(f"pressure-cleaning.html#{slugify(n)}", CLEAN_ICONS[i], n) for i, (n, _) in enumerate(CLEAN))
-    handy_tiles = "".join(tile(f"handyman.html#{slugify(n)}", HANDY_ICONS[i], n) for i, (n, _) in enumerate(HANDY))
+    clean_tiles = "".join(tile(f"{slugify(n)}.html", CLEAN_ICONS[i], n) for i, (n, _) in enumerate(CLEAN))
+    handy_tiles = "".join(tile(f"{slugify(n)}.html", HANDY_ICONS[i], n) for i, (n, _) in enumerate(HANDY))
     reno_links = "".join(f'<a class="mphoto" href="renovations.html#{s}"><img src="{photo(s, 320, 200)}" alt="" loading="lazy" width="160" height="100"><span>{n}</span></a>' for s, n, *_ in RENOS)
     ind_links = "".join(f'<a class="mphoto" href="{s}.html"><img src="{photo(s, 320, 200)}" alt="" loading="lazy" width="160" height="100"><span>{n}</span></a>' for s, n, *_ in INDS)
     return f'''<header class="site-header">
@@ -193,8 +199,8 @@ def nav(active):
 def footer():
     inds = "".join(f'<li><a href="{s}.html">{n}</a></li>' for s, n, *_ in INDS)
     renos = "".join(f'<li><a href="renovations.html#{s}">{n}</a></li>' for s, n, *_ in RENOS)
-    cleans = "".join(f'<li><a href="pressure-cleaning.html#{slugify(n)}">{e(n)}</a></li>' for n, _ in CLEAN)
-    handys = "".join(f'<li><a href="handyman.html#{slugify(n)}">{e(n)}</a></li>' for n, _ in HANDY)
+    cleans = "".join(f'<li><a href="{slugify(n)}.html">{e(n)}</a></li>' for n, _ in CLEAN)
+    handys = "".join(f'<li><a href="{slugify(n)}.html">{e(n)}</a></li>' for n, _ in HANDY)
     return f'''<section class="cta-band">
 <div class="wrap cta-inner">
 <h2>Got a list of jobs? Send it through.</h2>
@@ -263,7 +269,9 @@ def list_rows(items, linkify=False):
 
 
 def cards(items, cls="card", icons=None):
-    return "".join(f'<div class="{cls}" id="{slugify(n)}">{icon(icons[i]) if icons else ""}<h3>{e(n)}</h3><p>{e(d)}</p></div>' for i, (n, d) in enumerate(items))
+    if icons:
+        return "".join(f'<a class="{cls} link-card" id="{slugify(n)}" href="{slugify(n)}.html">{icon(icons[i])}<h3>{e(n)}</h3><p>{e(d)}</p><span class="text-link">More detail &rarr;</span></a>' for i, (n, d) in enumerate(items))
+    return "".join(f'<div class="{cls}"><h3>{e(n)}</h3><p>{e(d)}</p></div>' for n, d in items)
 
 
 def build():
@@ -280,15 +288,15 @@ def build():
     steps = "".join(f'<div class="step"><p class="num">{n}</p><h3>{t}</h3><p>{d}</p></div>' for n, t, d in STEPS)
     chips = "".join(f'<span class="chip">{s}</span>' for s in SUBURBS)
     faq4 = "".join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in FAQS[:4])
-    quick = [("Driveways", "drive", "pressure-cleaning.html#driveways-and-concrete"),
-             ("House washing", "house", "pressure-cleaning.html#house-soft-washing"),
-             ("Mould and stains", "drop", "pressure-cleaning.html#black-stain-and-mould-removal"),
+    quick = [("Driveways", "drive", "driveways-and-concrete.html"),
+             ("House washing", "house", "house-soft-washing.html"),
+             ("Mould and stains", "drop", "black-stain-and-mould-removal.html"),
              ("Repairs", "wrench", "handyman.html"),
-             ("Decks and fences", "fence", "handyman.html#fences-and-gates"),
+             ("Decks and fences", "fence", "fences-and-gates.html"),
              ("Small renovations", "kitchen", "renovations.html")]
     quick_html = "".join(f'<a class="qpill" href="{h}">{icon(i)}<span>{t}</span></a>' for t, i, h in quick)
-    need_tiles = "".join(f'<a class="ntile reveal" href="pressure-cleaning.html#{slugify(n)}">{icon(CLEAN_ICONS[i])}<h3>{e(n)}</h3><p>{e(d)}</p><span class="tag">Pressure Cleaning</span></a>' for i, (n, d) in enumerate(CLEAN[:6]))
-    need_tiles += "".join(f'<a class="ntile reveal" href="handyman.html#{slugify(HANDY[i][0])}">{icon(HANDY_ICONS[i])}<h3>{e(HANDY[i][0])}</h3><p>{e(HANDY[i][1])}</p><span class="tag sky">Handyman</span></a>' for i in (0, 1, 3, 4, 5, 6))
+    need_tiles = "".join(f'<a class="ntile reveal" href="{slugify(n)}.html">{icon(CLEAN_ICONS[i])}<h3>{e(n)}</h3><p>{e(d)}</p><span class="tag">Pressure Cleaning</span></a>' for i, (n, d) in enumerate(CLEAN[:6]))
+    need_tiles += "".join(f'<a class="ntile reveal" href="{slugify(HANDY[i][0])}.html">{icon(HANDY_ICONS[i])}<h3>{e(HANDY[i][0])}</h3><p>{e(HANDY[i][1])}</p><span class="tag sky">Handyman</span></a>' for i in (0, 1, 3, 4, 5, 6))
     reno_cards = "".join(f'<a class="pcard reveal" href="renovations.html#{s}">{img(s, n + " renovation idea", 800, 1000)}<div class="pcard-body"><span class="pcard-ico">{icon(RENO_ICONS[s])}</span><h3>{n}</h3><p>{short}</p><span class="more">Explore &rarr;</span></div></a>' for s, n, short, _ in RENOS)
     ind_photo = "".join(f'<a class="pcard short reveal" href="{s}.html">{img(s, n, 800, 600)}<div class="pcard-body"><h3>{n}</h3><p>{short}</p><span class="more">Learn more &rarr;</span></div></a>' for s, n, short, *_ in INDS)
     promise = [("doc", "Fixed price in writing", "You get one price before any work starts. No hourly rates."),
@@ -392,6 +400,48 @@ def build():
 <div class="panel"><h2 class="panel-h sky-line">How pricing works</h2><p>No hourly rates. One fixed price in writing before we start, with the call-out already included. Quotes are free.</p><a class="btn btn-navy" href="contact.html">Get a free quote</a></div>
 </div></section>'''
         page(s, "industries", f"{n} | Bayside Blast", f"{intro[:150]}", body)
+
+    # ---------- Individual service pages ----------
+    from service_pages import DETAIL, FAQ_COMMON
+    for cat, items, icons, cat_page, cat_name, tagcls in (
+            ("clean", CLEAN, CLEAN_ICONS, "pressure-cleaning.html", "Pressure Cleaning", "navy-line"),
+            ("handy", HANDY, HANDY_ICONS, "handyman.html", "Handyman", "sky-line")):
+        for i, (n, short) in enumerate(items):
+            d = DETAIL[n]
+            sl = slugify(n)
+            incl = "".join(f"<li>{e(x)}</li>" for x in d["incl"])
+            others = [j for j in range(len(items)) if j != i]
+            rel_idx = (others[i % len(others):] + others[:i % len(others)])[:4]
+            related = "".join(f'<a class="ntile" href="{slugify(items[j][0])}.html">{icon(icons[j])}<h3>{e(items[j][0])}</h3><p>{e(items[j][1])}</p></a>' for j in rel_idx)
+            faqs = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in FAQ_COMMON)
+            ld = {"@context": "https://schema.org", "@type": "Service", "name": n, "serviceType": cat_name,
+                  "description": d["lead"], "areaServed": SUBURBS,
+                  "provider": {"@type": "HomeAndConstructionBusiness", "name": "Bayside Blast", "telephone": "+61407338557"}}
+            body = f'''<section class="hero hero-small svc-hero"><div class="wrap">
+<p class="crumbs"><a href="index.html">Home</a> / <a href="{cat_page}">{cat_name}</a> / <span>{e(n)}</span></p>
+<div class="svc-title"><span class="pcard-ico">{icon(icons[i])}</span><h1>{e(n)}</h1></div>
+<p class="lead">{e(d["lead"])}</p>
+<div class="btns"><a class="btn btn-sky" href="contact.html">Get a free quote</a><a class="btn btn-outline-light" href="{TEL}">Call {PHONE}</a></div>
+</div></section>
+<section class="band band-tight"><div class="wrap"><div class="banner-img">{img(d["photo"], n, 1600, 560)}</div></div></section>
+<section class="band"><div class="wrap svc-grid">
+<div class="svc-main">
+<h2 class="h2">About this service</h2><p class="lead-dark">{e(d["about"])}</p>
+<h2 class="h2 mt">What&rsquo;s included</h2><ul class="ticks dark two">{incl}</ul>
+<div class="note"><strong>Good to know:</strong> {e(d["note"])}</div>
+<h2 class="h2 mt">Common questions</h2><div class="faq">{faqs}</div>
+</div>
+<aside class="svc-side">
+<div class="panel sticky"><h2 class="panel-h {tagcls}">Free fixed-price quote</h2><ul class="ticks dark"><li>One price in writing before we start</li><li>No hourly rates</li><li>Call-out included in the price</li></ul><a class="btn btn-navy btn-block" href="contact.html">Request my quote</a><p class="small-c">Or call or text <a href="{TEL}">{PHONE}</a>. Photos help.</p></div>
+</aside>
+</div></section>
+<section class="band band-alt"><div class="wrap">
+<div class="sec-head"><div><p class="lbl">{cat_name}</p><h2 class="h2">Related services</h2></div><a class="text-link" href="{cat_page}">All {cat_name} &rarr;</a></div>
+<div class="ngrid">{related}</div>
+</div></section>'''
+            page(sl, "services", f"{n} Redland Bay | {cat_name} | Bayside Blast",
+                 f"{d['lead']} Free fixed-price quotes across mainland Redlands. Call {PHONE}.", body,
+                 f'<script type="application/ld+json">{json.dumps(ld)}</script>\n')
 
     # ---------- Renovations ----------
     blocks = ""
