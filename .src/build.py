@@ -5,7 +5,7 @@ import html, json, os
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PHONE = "0407 338 557"
 TEL = "tel:0407338557"
-FORM_EMBED = "https://docs.google.com/forms/d/1J3_m8sk0WU9sqTEnWUniUzzmS3U0qcntZ7Pv4QNhSDA/viewform?embedded=true"
+FORM_EMBED = "https://docs.google.com/forms/d/e/1FAIpQLSe1QTyh2uHFmTsjDz6iFBHNC2kBJJ3FKbquhZ3fxXCN0O8nNQ/viewform?embedded=true"
 MAP_EMBED = "https://www.google.com/maps?q=Redland%20Bay%20QLD&output=embed"
 SUBURBS = ["Redland Bay", "Victoria Point", "Thornlands", "Cleveland", "Mount Cotton", "Capalaba"]
 
