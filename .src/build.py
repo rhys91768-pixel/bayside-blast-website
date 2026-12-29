@@ -57,6 +57,7 @@ FAQS = [
     ("Do I need to be home?", "Not for most outdoor jobs. We will confirm when we quote."),
     ("Can you clean and repair in one visit?", "Yes. Book both together and we handle them on the same day."),
     ("What areas do you cover?", "All of mainland Redlands: " + SUBURB_TEXT + "."),
+    ("Do you do renovations?", "Yes, smaller renovation jobs for bathrooms, kitchens, laundries and outdoor areas. Tell us what you have in mind and we will quote it as one fixed price."),
     ("Is there anything you do not do?", "We do not offer roof cleaning, paver re-sanding, concrete or paver sealing, or interior window cleaning."),
 ]
 STEPS = [("01", "Tell us the job", "Use the quote form, call, or text a few photos."),
@@ -65,12 +66,106 @@ STEPS = [("01", "Tell us the job", "Use the quote form, call, or text a few phot
 
 e = html.escape
 
+# Photos: free Unsplash images, hotlinked from Unsplash's own servers (allowed by the Unsplash licence).
+# To use your own job photos later, put them in an /img folder and change the value to e.g. "img/driveway.jpg".
+PHOTOS = {
+    "hero": "1783125127341-81112b795c23",
+    "clean": "1610891170442-79392fc76493",
+    "handy": "1562259929-b4e1fd3aef09",
+    "bathrooms": "1584622650111-993a426fbf0a",
+    "kitchens": "1556911220-bff31c812dba",
+    "laundries": "1783125127006-ec73864353fb",
+    "decks": "1779794072406-e35ff95e9081",
+    "homeowners": "1706808849777-96e0d7be3bb7",
+    "property-managers": "1784853879843-f3c5aacf2569",
+    "real-estate-agents": "1580587771525-78b9dba3b914",
+    "commercial": "1775637659246-a508a5baa4eb",
+    "body-corporate": "1781621194426-36841312de4a",
+}
+
+
+def photo(key, w=900, h=None):
+    v = PHOTOS[key]
+    if "/" in v or v.endswith((".jpg", ".png", ".webp")):
+        return v
+    crop = f"&h={h}" if h else ""
+    return f"https://images.unsplash.com/photo-{v}?auto=format&fit=crop&q=70&w={w}{crop}"
+
+
+def img(key, alt, w=900, h=600, cls=""):
+    return (f'<img class="{cls}" src="{photo(key, w, h)}" srcset="{photo(key, w//2, h//2)} {w//2}w, {photo(key, w, h)} {w}w" '
+            f'sizes="(max-width:640px) 100vw, 33vw" alt="{e(alt)}" loading="lazy" width="{w}" height="{h}">')
+
+
+RENOS = [
+    ("bathrooms", "Bathrooms", "Freshen up a tired bathroom without a full rebuild.",
+     ["New vanities, mirrors and cabinets", "Towel rails, hooks, shelves and accessories", "Doors, handles and hinges", "Patching and touch-ups"]),
+    ("kitchens", "Kitchens", "Give the kitchen a lift with new doors, handles and fittings.",
+     ["Cupboard doors, hinges and drawer runners", "New handles and hardware", "Shelving and pantry fit-outs", "Patching and touch-ups"]),
+    ("laundries", "Laundries", "Make the laundry work harder with smart storage and fittings.",
+     ["Cabinets and overhead storage", "Shelving and hanging space", "Doors, handles and hinges", "Patching and touch-ups"]),
+    ("decks", "Decks and outdoor", "Bring the outdoor area back into use.",
+     ["Deck board and step replacement", "Balustrades and handrails", "Pergola and screen repairs", "Pressure clean to finish"]),
+]
+
+# Simple line icons (24x24, 2px stroke). Drawn for this site.
+ICONS = {
+    "drive": '<path d="M7 21 10 3M17 21 14 3M12 6v2M12 11v2M12 16v2"/>',
+    "pavers": '<rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M3 15h18M9 3v6M15 9v6M9 15v6"/>',
+    "drop": '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9 14a3 3 0 0 0 3 3"/>',
+    "house": '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
+    "gutter": '<path d="M2 10 12 3l10 7"/><path d="M4 12h16v3H4z"/><path d="M18 15v6"/>',
+    "window": '<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18M4 12h16"/>',
+    "tag": '<path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8" r="1.5"/>',
+    "building": '<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2M10 21v-3h4v3"/>',
+    "key": '<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v3"/>',
+    "roller": '<rect x="3" y="3" width="15" height="6" rx="1"/><path d="M18 6h3v5h-9v3"/><rect x="10" y="14" width="4" height="7" rx="1"/>',
+    "ruler": '<path d="M3 17 17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/>',
+    "wrench": '<path d="M14.5 5.5a4 4 0 0 0 5 5L11 19a2.1 2.1 0 0 1-3-3z"/><path d="M14.5 5.5 17 3l1.5 3.5L22 8l-2.5 2.5"/>',
+    "cabinet": '<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M12 4v16M9 11v2M15 11v2"/>',
+    "deck": '<path d="M3 8h18M3 12h18M3 16h18M3 20h18M6 8V4M18 8V4"/>',
+    "fence": '<path d="M5 21V6l2-3 2 3v15M15 21V6l2-3 2 3v15M3 10h18M3 16h18"/>',
+    "leaf": '<path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19 13 11"/>',
+    "box": '<path d="M3 7 12 3l9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',
+    "check": '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+    "doc": '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>',
+    "pin": '<path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+    "two": '<circle cx="8" cy="8" r="4"/><circle cx="16" cy="16" r="4"/>',
+    "bath": '<path d="M3 12h18v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M6 12V5a2 2 0 0 1 4 0M7 20l-1 2M17 20l1 2"/>',
+    "kitchen": '<rect x="3" y="10" width="18" height="11" rx="1"/><path d="M3 15h18M12 10v11M7 3h10v4H7z"/>',
+    "washer": '<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M8 6h1M11 6h1"/>',
+    "phone": '<path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+}
+
+
+def icon(name, cls="ico"):
+    return f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>'
+
+
+def slugify(t):
+    return "".join(c if c.isalnum() else "-" for c in t.lower()).strip("-").replace("--", "-")
+
+
+CLEAN_ICONS = ["drive", "pavers", "drop", "house", "gutter", "window", "tag", "building"]
+HANDY_ICONS = ["key", "roller", "ruler", "wrench", "cabinet", "deck", "fence", "gutter", "window", "leaf", "box"]
+RENO_ICONS = {"bathrooms": "bath", "kitchens": "kitchen", "laundries": "washer", "decks": "deck"}
+
 
 def nav(active):
     def a(href, label, key):
         cur = ' aria-current="page"' if key == active else ""
         return f'<a href="{href}"{cur}>{label}</a>'
-    ind_links = "".join(f'<a href="{s}.html">{n}</a>' for s, n, *_ in INDS)
+
+    def cur(key):
+        return ' aria-current="page"' if key == active else ""
+
+    def tile(href, ic, label):
+        return f'<a class="mtile" href="{href}">{icon(ic)}<span>{e(label)}</span></a>'
+
+    clean_tiles = "".join(tile(f"pressure-cleaning.html#{slugify(n)}", CLEAN_ICONS[i], n) for i, (n, _) in enumerate(CLEAN))
+    handy_tiles = "".join(tile(f"handyman.html#{slugify(n)}", HANDY_ICONS[i], n) for i, (n, _) in enumerate(HANDY))
+    reno_links = "".join(f'<a class="mphoto" href="renovations.html#{s}"><img src="{photo(s, 320, 200)}" alt="" loading="lazy" width="160" height="100"><span>{n}</span></a>' for s, n, *_ in RENOS)
+    ind_links = "".join(f'<a class="mphoto" href="{s}.html"><img src="{photo(s, 320, 200)}" alt="" loading="lazy" width="160" height="100"><span>{n}</span></a>' for s, n, *_ in INDS)
     return f'''<header class="site-header">
 <div class="wrap bar">
 <a class="brand" href="index.html" aria-label="Bayside Blast home"><span class="mark" aria-hidden="true">BB</span><span class="word">BAYSIDE <b>BLAST</b></span></a>
@@ -78,13 +173,17 @@ def nav(active):
 <label for="menu-toggle" class="menu-btn" aria-hidden="true"><span></span><span></span><span></span></label>
 <nav class="main-nav" aria-label="Main">
 {a("index.html", "Home", "home")}
-<div class="has-sub"><a href="services.html"{' aria-current="page"' if active == "services" else ""}>Services <span class="caret" aria-hidden="true">&#9662;</span></a>
-<div class="sub"><a href="pressure-cleaning.html">Pressure cleaning</a><a href="handyman.html">Handyman</a></div></div>
-<div class="has-sub"><a href="industries.html"{' aria-current="page"' if active == "industries" else ""}>Industries <span class="caret" aria-hidden="true">&#9662;</span></a>
-<div class="sub">{ind_links}</div></div>
+<div class="has-sub mega-wrap"><a href="services.html"{cur("services")}>Services <span class="caret" aria-hidden="true">&#9662;</span></a>
+<div class="sub mega"><div class="mega-in">
+<div class="mcol"><p class="mhead"><a href="pressure-cleaning.html">Pressure Cleaning &rarr;</a></p><div class="mgrid">{clean_tiles}</div></div>
+<div class="mcol"><p class="mhead"><a href="handyman.html">Handyman &rarr;</a></p><div class="mgrid">{handy_tiles}</div></div>
+</div></div></div>
+<div class="has-sub"><a href="renovations.html"{cur("renovations")}>Renovations <span class="caret" aria-hidden="true">&#9662;</span></a>
+<div class="sub photo-sub"><div class="pgrid">{reno_links}</div></div></div>
+<div class="has-sub"><a href="industries.html"{cur("industries")}>Industries <span class="caret" aria-hidden="true">&#9662;</span></a>
+<div class="sub photo-sub right"><div class="pgrid five">{ind_links}</div></div></div>
 {a("about.html", "About", "about")}
 {a("faq.html", "FAQ", "faq")}
-{a("blog.html", "Blog", "blog")}
 <a class="btn btn-navy nav-cta" href="contact.html">Get a free quote</a>
 </nav>
 </div>
@@ -102,7 +201,7 @@ def footer():
 <footer class="site-footer">
 <div class="wrap cols">
 <div><p class="foot-brand">BAYSIDE <b>BLAST</b></p><p>Handyman and Pressure Cleaning</p><p>Redland Bay, QLD</p><p><a href="{TEL}">{PHONE}</a></p></div>
-<div><p class="foot-h">Services</p><ul><li><a href="pressure-cleaning.html">Pressure cleaning</a></li><li><a href="handyman.html">Handyman</a></li><li><a href="services.html">All services</a></li></ul></div>
+<div><p class="foot-h">Services</p><ul><li><a href="pressure-cleaning.html">Pressure cleaning</a></li><li><a href="handyman.html">Handyman</a></li><li><a href="renovations.html">Small renovations</a></li><li><a href="services.html">All services</a></li></ul></div>
 <div><p class="foot-h">Industries</p><ul>{inds}</ul></div>
 <div><p class="foot-h">Company</p><ul><li><a href="about.html">About</a></li><li><a href="faq.html">FAQ</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li></ul></div>
 </div>
@@ -131,6 +230,11 @@ def page(slug, active, title, desc, body, extra_head=""):
 {body}
 </main>
 {footer()}
+<script>
+(function(){{var d=document.documentElement;if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('js-reveal');
+var io=new IntersectionObserver(function(es){{es.forEach(function(x){{if(x.isIntersecting){{x.target.classList.add('in');io.unobserve(x.target);}}}});}},{{rootMargin:'0px 0px -8% 0px'}});
+document.querySelectorAll('.reveal').forEach(function(el,i){{el.style.transitionDelay=(i%6)*60+'ms';io.observe(el);}});}})();
+</script>
 </body>
 </html>
 '''
@@ -149,8 +253,8 @@ def list_rows(items, linkify=False):
     return "".join(f'<li><span>{e(n)}</span><span class="arrow" aria-hidden="true">&rarr;</span></li>' for n, _ in items)
 
 
-def cards(items, cls="card"):
-    return "".join(f'<div class="{cls}"><h3>{e(n)}</h3><p>{e(d)}</p></div>' for n, d in items)
+def cards(items, cls="card", icons=None):
+    return "".join(f'<div class="{cls}" id="{slugify(n)}">{icon(icons[i]) if icons else ""}<h3>{e(n)}</h3><p>{e(d)}</p></div>' for i, (n, d) in enumerate(items))
 
 
 def build():
@@ -164,40 +268,67 @@ def build():
         "address": {"@type": "PostalAddress", "addressLocality": "Redland Bay", "addressRegion": "QLD", "addressCountry": "AU"},
         "areaServed": SUBURBS,
     }
-    ind_cards = "".join(f'<a class="ind-card" href="{s}.html"><h3>{n}</h3><p>{short}</p><span class="more">Learn more &rarr;</span></a>' for s, n, short, *_ in INDS)
     steps = "".join(f'<div class="step"><p class="num">{n}</p><h3>{t}</h3><p>{d}</p></div>' for n, t, d in STEPS)
     chips = "".join(f'<span class="chip">{s}</span>' for s in SUBURBS)
     faq4 = "".join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in FAQS[:4])
-    home = f'''<section class="hero"><div class="wrap hero-grid">
-<div class="hero-copy">
-<p class="lbl lbl-sky">Handyman and Pressure Cleaning &middot; Redland Bay</p>
-<h1>Clean it. Fix it.<br><span>Sorted in one visit.</span></h1>
-<p class="lead">Pressure cleaning and handyman work for homes, rentals and businesses across the Redlands. One fixed price, in writing, before we start.</p>
-<div class="btns"><a class="btn btn-sky" href="contact.html">Get a free quote</a><a class="btn btn-outline-light" href="{TEL}">Call {PHONE}</a></div>
+    quick = [("Driveways", "drive", "pressure-cleaning.html#driveways-and-concrete"),
+             ("House washing", "house", "pressure-cleaning.html#house-soft-washing"),
+             ("Mould and stains", "drop", "pressure-cleaning.html#black-stain-and-mould-removal"),
+             ("Repairs", "wrench", "handyman.html"),
+             ("Decks and fences", "fence", "handyman.html#fences-and-gates"),
+             ("Small renovations", "kitchen", "renovations.html")]
+    quick_html = "".join(f'<a class="qpill" href="{h}">{icon(i)}<span>{t}</span></a>' for t, i, h in quick)
+    need_tiles = "".join(f'<a class="ntile reveal" href="pressure-cleaning.html#{slugify(n)}">{icon(CLEAN_ICONS[i])}<h3>{e(n)}</h3><p>{e(d)}</p><span class="tag">Pressure Cleaning</span></a>' for i, (n, d) in enumerate(CLEAN[:6]))
+    need_tiles += "".join(f'<a class="ntile reveal" href="handyman.html#{slugify(HANDY[i][0])}">{icon(HANDY_ICONS[i])}<h3>{e(HANDY[i][0])}</h3><p>{e(HANDY[i][1])}</p><span class="tag sky">Handyman</span></a>' for i in (0, 1, 3, 4, 5, 6))
+    reno_cards = "".join(f'<a class="pcard reveal" href="renovations.html#{s}">{img(s, n + " renovation idea", 800, 1000)}<div class="pcard-body"><span class="pcard-ico">{icon(RENO_ICONS[s])}</span><h3>{n}</h3><p>{short}</p><span class="more">Explore &rarr;</span></div></a>' for s, n, short, _ in RENOS)
+    ind_photo = "".join(f'<a class="pcard short reveal" href="{s}.html">{img(s, n, 800, 600)}<div class="pcard-body"><h3>{n}</h3><p>{short}</p><span class="more">Learn more &rarr;</span></div></a>' for s, n, short, *_ in INDS)
+    promise = [("doc", "Fixed price in writing", "You get one price before any work starts. No hourly rates."),
+               ("check", "Free quotes", "Quoting costs you nothing, and the call-out is already in the price."),
+               ("two", "Two trades, one visit", "Get the outside cleaned and the fix-it list sorted together."),
+               ("pin", "Local to the Redlands", "Based in Redland Bay, working across every mainland suburb.")]
+    promise_html = "".join(f'<div class="prom reveal">{icon(i)}<h3>{t}</h3><p>{d}</p></div>' for i, t, d in promise)
+    home = f'''<section class="mega-hero">
+<div class="mh-bg" style="background-image:url('{photo("hero", 2000)}')" role="img" aria-label="A clean concrete driveway in front of a modern house"></div>
+<div class="mh-shade"></div>
+<div class="wrap mh-grid">
+<div class="mh-copy">
+<p class="lbl lbl-sky rise">Pressure Cleaning &middot; Handyman &middot; Small Renovations</p>
+<h1 class="rise d1">Clean it. Fix it.<br><span>Love it again.</span></h1>
+<p class="lead rise d2">One local team for the driveway, the fix-it list and the small renovation you keep putting off. Every job gets one fixed price, in writing, before we start.</p>
+<div class="btns rise d3"><a class="btn btn-sky btn-lg" href="contact.html">Get a free quote</a><a class="btn btn-outline-white btn-lg" href="{TEL}">{icon("phone", "ico-sm")} {PHONE}</a></div>
 </div>
-<div class="hero-card">
+<div class="hero-card rise d2">
 <h2>Free, fixed-price quotes</h2>
 <ul class="ticks"><li>One price in writing before any work starts</li><li>No hourly rates, call-out included</li><li>Cleaning and repairs in the one visit</li><li>Local owner-operator in Redland Bay</li></ul>
 <a class="btn btn-navy btn-block" href="contact.html">Request my quote</a>
 <p class="small">Or call or text <a href="{TEL}">{PHONE}</a>. Photos help.</p>
 </div>
+</div>
+<div class="wrap"><p class="qlabel rise d3">What do you need done?</p><div class="qrow rise d4">{quick_html}</div></div>
+</section>
+
+<section class="band" id="services"><div class="wrap">
+<div class="sec-head"><div><p class="lbl">Services</p><h2 class="h2">One call. Two trades. Done right.</h2></div><a class="text-link" href="services.html">See every service &rarr;</a></div>
+<div class="split">
+<a class="split-card reveal" href="pressure-cleaning.html">{img("clean", "Pressure cleaning wand spraying water", 1000, 700)}<div class="split-body"><p class="lbl lbl-sky">Pressure Cleaning</p><h3>Bring your outdoor surfaces back to life</h3><p>Driveways, pavers, house soft washing, black stain and mould, gutters, pergolas and windows.</p><span class="more">See Pressure Cleaning &rarr;</span></div></a>
+<a class="split-card reveal" href="handyman.html">{img("handy", "Cordless drill in hand", 1000, 700)}<div class="split-body"><p class="lbl lbl-sky">Handyman</p><h3>The jobs on your list, sorted</h3><p>Doors and locks, walls, decks, fences, assembly, cupboards, lawns and rental packages.</p><span class="more">See Handyman &rarr;</span></div></a>
+</div>
+<div class="ngrid">{need_tiles}</div>
 </div></section>
 
-<section class="band band-alt" id="services"><div class="wrap">
-<p class="lbl">Services</p><h2 class="h2">One call. Two trades. Done right.</h2>
-<div class="two-col">
-<div class="panel"><h3 class="panel-h navy-line">Pressure cleaning</h3><ul class="rows">{list_rows(CLEAN[:6])}</ul><a class="text-link" href="pressure-cleaning.html">All pressure cleaning &rarr;</a></div>
-<div class="panel"><h3 class="panel-h sky-line">Handyman</h3><ul class="rows">{list_rows([HANDY[i] for i in (0, 1, 6, 3, 4, 9)])}</ul><a class="text-link" href="handyman.html">All handyman work &rarr;</a></div>
-</div>
+<section class="band band-alt"><div class="wrap">
+<div class="sec-head"><div><p class="lbl">Small renovations</p><h2 class="h2">Fresh rooms without the big-build price</h2><p class="muted">Practical upgrades that make a real difference, quoted as one fixed price.</p></div><a class="text-link" href="renovations.html">All renovations &rarr;</a></div>
+<div class="pgrid-4">{reno_cards}</div>
 </div></section>
 
 <section class="band band-navy"><div class="wrap">
-<p class="lbl lbl-sky">Industries</p><h2 class="h2">Work that fits who you are</h2>
-<div class="ind-grid">{ind_cards}</div>
+<div class="sec-head"><div><p class="lbl lbl-sky">Industries</p><h2 class="h2">Work that fits who you are</h2></div><a class="text-link light" href="industries.html">All industries &rarr;</a></div>
+<div class="pgrid-5">{ind_photo}</div>
 </div></section>
 
 <section class="band"><div class="wrap">
-<h2 class="h2">How a job runs</h2>
+<div class="sec-head"><div><p class="lbl">The Bayside Blast way</p><h2 class="h2">No surprises on the bill</h2></div></div>
+<div class="proms">{promise_html}</div>
 <div class="steps">{steps}</div>
 </div></section>
 
@@ -207,6 +338,7 @@ def build():
 <iframe class="map" title="Map of Redland Bay" src="{MAP_EMBED}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
 <div><h2 class="h2">Quick answers</h2><div class="faq">{faq4}</div><a class="text-link" href="faq.html">All FAQs &rarr;</a></div>
 </div></section>'''
+
     page("index", "home", "Bayside Blast | Pressure Cleaning and Handyman, Redland Bay",
          "Pressure cleaning and handyman work across the Redlands. Free quotes, one fixed price in writing before we start. Call 0407 338 557.",
          home, f'<script type="application/ld+json">{json.dumps(ld)}</script>\n')
@@ -222,7 +354,7 @@ def build():
 
     # ---------- Pressure cleaning ----------
     body = hero_small("Pressure cleaning", "Bring your outdoor surfaces back to life", "Every job is quoted as one fixed price, in writing, before we start. Quotes are free and the call-out is already included.") + f'''
-<section class="band"><div class="wrap"><h2 class="h2">What we clean</h2><div class="card-grid">{cards(CLEAN)}</div></div></section>
+<section class="band"><div class="wrap"><h2 class="h2">What we clean</h2><div class="card-grid">{cards(CLEAN, icons=CLEAN_ICONS)}</div></div></section>
 <section class="band band-alt"><div class="wrap two-col">
 <div class="panel"><h2 class="panel-h navy-line">Not on our list</h2><p>We do not offer roof cleaning, paver re-sanding, concrete or paver sealing, or interior window cleaning.</p></div>
 <div class="panel"><h2 class="panel-h sky-line">Need a handyman while we are there?</h2><p>Book cleaning and repairs together and we handle them in one visit.</p><a class="text-link" href="handyman.html">See handyman work &rarr;</a></div>
@@ -232,24 +364,37 @@ def build():
 
     # ---------- Handyman ----------
     body = hero_small("Handyman", "The jobs on your list, sorted", "Tell us what needs doing and we will give you one fixed price in writing before we start. Quotes are free.") + f'''
-<section class="band"><div class="wrap"><h2 class="h2">What we fix</h2><div class="card-grid">{cards(HANDY)}</div></div></section>
+<section class="band"><div class="wrap"><h2 class="h2">What we fix</h2><div class="card-grid">{cards(HANDY, icons=HANDY_ICONS)}</div></div></section>
 <section class="band band-alt"><div class="wrap narrow"><h2 class="h2">One visit, two trades</h2><p class="lead-dark">Need a clean as well? Book pressure cleaning and handyman work together and we handle both on the same day.</p><a class="text-link" href="pressure-cleaning.html">See pressure cleaning &rarr;</a></div></section>'''
     page("handyman", "services", "Handyman Redland Bay | Bayside Blast",
          "Handyman repairs across the Redlands: doors and locks, walls, decks, fences, assembly, lawns and rental packages. Fixed-price quotes.", body)
 
     # ---------- Industries ----------
     body = hero_small("Industries", "Work that fits who you are", "Whether it is your own home, a rental you manage or a building you look after, you get one fixed price in writing before we start.") + f'''
-<section class="band"><div class="wrap"><div class="card-grid">{"".join(f'<a class="card link-card" href="{s}.html"><h3>{n}</h3><p>{short}</p><span class="text-link">Learn more &rarr;</span></a>' for s, n, short, *_ in INDS)}</div></div></section>'''
+<section class="band"><div class="wrap"><div class="pgrid-5 light">{"".join(f'<a class="pcard short" href="{s}.html">{img(s, n, 800, 600)}<div class="pcard-body"><h3>{n}</h3><p>{short}</p><span class="more">Learn more &rarr;</span></div></a>' for s, n, short, *_ in INDS)}</div></div></section>'''
     page("industries", "industries", "Industries | Bayside Blast", "Pressure cleaning and handyman work for homeowners, property managers, real estate agents, businesses and body corporates in the Redlands.", body)
 
     for s, n, short, intro, jobs in INDS:
         lis = "".join(f'<li>{e(j)}</li>' for j in jobs)
         body = hero_small("Industries", n, intro) + f'''
+<section class="band band-tight"><div class="wrap"><div class="banner-img">{img(s, n, 1600, 560)}</div></div></section>
 <section class="band"><div class="wrap two-col">
 <div class="panel"><h2 class="panel-h navy-line">Popular jobs</h2><ul class="ticks dark">{lis}</ul></div>
 <div class="panel"><h2 class="panel-h sky-line">How pricing works</h2><p>No hourly rates. One fixed price in writing before we start, with the call-out already included. Quotes are free.</p><a class="btn btn-navy" href="contact.html">Get a free quote</a></div>
 </div></section>'''
         page(s, "industries", f"{n} | Bayside Blast", f"{intro[:150]}", body)
+
+    # ---------- Renovations ----------
+    blocks = ""
+    for i, (s_, n, short, jobs) in enumerate(RENOS):
+        lis = "".join(f'<li>{e(j)}</li>' for j in jobs)
+        flip = " flip" if i % 2 else ""
+        blocks += f'''<div class="reno-row{flip}" id="{s_}"><div class="reno-img">{img(s_, n + " renovation idea", 1000, 750)}</div>
+<div class="reno-copy"><span class="pcard-ico dark">{icon(RENO_ICONS[s_])}</span><h2 class="h2">{n}</h2><p class="lead-dark">{short}</p><ul class="ticks dark">{lis}</ul><a class="btn btn-navy" href="contact.html">Quote my {n.lower().split(" and ")[0]}</a></div></div>'''
+    body = hero_small("Small renovations", "Fresh rooms without the big-build price", "Practical upgrades for bathrooms, kitchens, laundries and outdoor areas. Tell us what you have in mind and we will give you one fixed price in writing before we start.") + f'''
+<section class="band"><div class="wrap reno-list">{blocks}</div></section>'''
+    page("renovations", "renovations", "Small Renovations Redland Bay | Bayside Blast",
+         "Small bathroom, kitchen, laundry and deck renovations across the Redlands. Free fixed-price quotes from Bayside Blast.", body)
 
     # ---------- About ----------
     body = hero_small("About", "Local, owner-operated, done right", "Bayside Blast is a locally owned pressure cleaning and handyman business based in Redland Bay.") + f'''
