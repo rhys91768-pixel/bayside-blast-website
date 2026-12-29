@@ -338,3 +338,12 @@ img,iframe{max-width:100%}
 .link-card .text-link{margin-top:12px;font-size:14px}
 @media (max-width:1080px){.svc-grid{grid-template-columns:1fr}.svc-side .sticky{position:static}}
 @media (max-width:640px){.ticks.two{grid-template-columns:1fr}.svc-title .pcard-ico{width:46px;height:46px}}
+/* call buttons */
+.btns.tight{margin-top:16px}
+.fphone a{font-size:18px}
+.callbar{display:none}
+@media (max-width:760px){
+.callbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--navy);box-shadow:0 -6px 20px rgba(0,0,0,.2)}
+.callbar .btn{min-height:50px}
+body{padding-bottom:72px}
+}

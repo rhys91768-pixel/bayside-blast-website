@@ -6,6 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PHONE = "0407 338 557"
 TEL = "tel:0407338557"
+SMS = "sms:0407338557"
 FORM_EMBED = "https://docs.google.com/forms/d/e/1FAIpQLSe1QTyh2uHFmTsjDz6iFBHNC2kBJJ3FKbquhZ3fxXCN0O8nNQ/viewform?embedded=true"
 MAP_EMBED = "https://www.google.com/maps?q=Redland%20Bay%20QLD&output=embed"
 SUBURBS = ["Alexandra Hills", "Birkdale", "Capalaba", "Cleveland", "Mount Cotton", "Ormiston", "Redland Bay", "Sheldon", "Thorneside", "Thornlands", "Victoria Point", "Wellington Point"]
@@ -210,12 +211,12 @@ def footer():
     return f'''<section class="cta-band">
 <div class="wrap cta-inner">
 <h2>Got a list of jobs? Send it through.</h2>
-<div class="btns"><a class="btn btn-white" href="contact.html">Get a free quote</a><a class="btn btn-outline-white" href="{TEL}">Call {PHONE}</a></div>
+<div class="btns"><a class="btn btn-white" href="contact.html">Get a free quote</a><a class="btn btn-outline-white" href="{TEL}">{icon("phone", "ico-sm")} Call now</a></div>
 </div>
 </section>
 <footer class="site-footer">
 <div class="wrap fcols">
-<div class="fabout"><p class="foot-brand">BAYSIDE <b>BLAST</b></p><p>Bayside Blast is a local pressure cleaning, handyman and small renovation business based in Redland Bay. We look after homes, rentals, businesses and body corporates across mainland Redlands, with one fixed price in writing on every job.</p><p class="fphone"><a href="{TEL}">{PHONE}</a></p></div>
+<div class="fabout"><p class="foot-brand">BAYSIDE <b>BLAST</b></p><p>Bayside Blast is a local pressure cleaning, handyman and small renovation business based in Redland Bay. We look after homes, rentals, businesses and body corporates across mainland Redlands, with one fixed price in writing on every job.</p><p class="fphone"><a href="{TEL}">Call now</a> &middot; <a href="{SMS}">Text us</a></p></div>
 <div><p class="foot-h">Quick Links</p><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="services.html">All Services</a></li><li><a href="faq.html">FAQ</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact Us</a></li><li><a href="contact.html">Get a Free Quote</a></li></ul></div>
 <div><p class="foot-h">Industries</p><ul><li><a href="industries.html">All Industries</a></li>{inds}</ul>
 <p class="foot-h fgap">Renovation Services</p><ul>{renos}</ul></div>
@@ -251,6 +252,7 @@ def page(slug, active, title, desc, body, extra_head=""):
 {body}
 </main>
 {footer()}
+<div class="callbar"><a class="btn btn-sky" href="{TEL}">Call now</a><a class="btn btn-white" href="contact.html">Free quote</a></div>
 <script>
 (function(){{var d=document.documentElement;if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('js-reveal');
 var io=new IntersectionObserver(function(es){{es.forEach(function(x){{if(x.isIntersecting){{x.target.classList.add('in');io.unobserve(x.target);}}}});}},{{rootMargin:'0px 0px -8% 0px'}});
@@ -266,7 +268,7 @@ document.querySelectorAll('.reveal').forEach(function(el,i){{el.style.transition
 def hero_small(label, h1, lead):
     return f'''<section class="hero hero-small"><div class="wrap">
 <p class="lbl lbl-sky">{label}</p><h1>{h1}</h1><p class="lead">{lead}</p>
-<div class="btns"><a class="btn btn-sky" href="contact.html">Get a free quote</a><a class="btn btn-outline-light" href="{TEL}">Call {PHONE}</a></div>
+<div class="btns"><a class="btn btn-sky" href="contact.html">Get a free quote</a><a class="btn btn-outline-light" href="{TEL}">{icon("phone", "ico-sm")} Call now</a></div>
 </div></section>'''
 
 
@@ -318,13 +320,13 @@ def build():
 <p class="lbl lbl-sky rise">Pressure Cleaning &middot; Handyman &middot; Small Renovations</p>
 <h1 class="rise d1">Clean it. Fix it.<br><span>Love it again.</span></h1>
 <p class="lead rise d2">One local team for the driveway, the fix-it list and the small renovation you keep putting off. Every job gets one fixed price, in writing, before we start.</p>
-<div class="btns rise d3"><a class="btn btn-sky btn-lg" href="contact.html">Get a free quote</a><a class="btn btn-outline-white btn-lg" href="{TEL}">{icon("phone", "ico-sm")} {PHONE}</a></div>
+<div class="btns rise d3"><a class="btn btn-sky btn-lg" href="contact.html">Get a free quote</a><a class="btn btn-outline-white btn-lg" href="{TEL}">{icon("phone", "ico-sm")} Call now</a></div>
 </div>
 <div class="hero-card rise d2">
 <h2>Free, fixed-price quotes</h2>
 <ul class="ticks"><li>One price in writing before any work starts</li><li>No hourly rates, call-out included</li><li>Cleaning and repairs in the one visit</li><li>Local owner-operator in Redland Bay</li></ul>
 <a class="btn btn-navy btn-block" href="contact.html">Request my quote</a>
-<p class="small">Or call or text <a href="{TEL}">{PHONE}</a>. Photos help.</p>
+<p class="small">Or <a href="{TEL}">call us</a> or <a href="{SMS}">text us photos</a> of the job.</p>
 </div>
 </div>
 <div class="wrap"><p class="qlabel rise d3">What do you need done?</p><div class="qrow rise d4">{quick_html}</div></div>
@@ -429,7 +431,7 @@ def build():
 <p class="crumbs"><a href="index.html">Home</a> / <a href="{cat_page}">{cat_name}</a> / <span>{e(n)}</span></p>
 <div class="svc-title"><span class="pcard-ico">{icon(icons[i])}</span><h1>{e(n)}</h1></div>
 <p class="lead">{e(d["lead"])}</p>
-<div class="btns"><a class="btn btn-sky" href="contact.html">Get a free quote</a><a class="btn btn-outline-light" href="{TEL}">Call {PHONE}</a></div>
+<div class="btns"><a class="btn btn-sky" href="contact.html">Get a free quote</a><a class="btn btn-outline-light" href="{TEL}">{icon("phone", "ico-sm")} Call now</a></div>
 </div></section>
 <section class="band band-tight"><div class="wrap"><div class="banner-img">{img(d["photo"], n, 1600, 560)}</div></div></section>
 <section class="band"><div class="wrap svc-grid">
@@ -440,7 +442,7 @@ def build():
 <h2 class="h2 mt">{e(n)}: common questions</h2><div class="faq">{faqs}</div>
 </div>
 <aside class="svc-side">
-<div class="panel sticky"><h2 class="panel-h {tagcls}">Free fixed-price quote</h2><ul class="ticks dark"><li>One price in writing before we start</li><li>No hourly rates</li><li>Call-out included in the price</li></ul><a class="btn btn-navy btn-block" href="contact.html">Request my quote</a><p class="small-c">Or call or text <a href="{TEL}">{PHONE}</a>. Photos help.</p></div>
+<div class="panel sticky"><h2 class="panel-h {tagcls}">Free fixed-price quote</h2><ul class="ticks dark"><li>One price in writing before we start</li><li>No hourly rates</li><li>Call-out included in the price</li></ul><a class="btn btn-navy btn-block" href="contact.html">Request my quote</a><p class="small-c">Or <a href="{TEL}">call us</a> or <a href="{SMS}">text us photos</a> of the job.</p></div>
 </aside>
 </div></section>
 <section class="band band-alt"><div class="wrap">
@@ -489,7 +491,7 @@ def build():
 <section class="band"><div class="wrap contact-grid">
 <div class="form-wrap"><iframe class="quote-form" title="Bayside Blast quote request form" src="{FORM_EMBED}" loading="lazy">Loading the quote form&hellip;</iframe></div>
 <aside class="contact-side">
-<div class="panel"><h2 class="panel-h navy-line">Call or text</h2><p class="big"><a href="{TEL}">{PHONE}</a></p><p>Text a few photos of the job and we can often quote straight away.</p></div>
+<div class="panel"><h2 class="panel-h navy-line">Call or text</h2><div class="btns tight"><a class="btn btn-navy" href="{TEL}">{icon("phone", "ico-sm")} Call now</a><a class="btn btn-sky" href="{SMS}">Text us photos</a></div><p>Text a few photos of the job and we can often quote straight away.</p></div>
 <div class="panel"><h2 class="panel-h sky-line">Where we work</h2><p>All of mainland Redlands: {SUBURB_TEXT}.</p></div>
 </aside>
 </div></section>'''
